@@ -108,7 +108,16 @@ export default function RegistrationForm() {
 
         {status === 'done' ? (
           <div className="form is-done" role="status">
-            <div className="done__star" aria-hidden="true" />
+            <div className="done__mark" aria-hidden="true">
+              <span className="done__sparks">
+                {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ '--a': `${i * 36}deg` }} />)}
+              </span>
+              <svg viewBox="0 0 96 96">
+                <circle className="done__disc" cx="48" cy="48" r="44" />
+                <circle className="done__ring" cx="48" cy="48" r="44" pathLength="1" />
+                <path className="done__tick" d="M29 49.5 L42.5 63 L68 35" pathLength="1" />
+              </svg>
+            </div>
             <p className="done__title">{REGISTRATI.doneTitle}</p>
             <p className="lead lead--center">{REGISTRATI.doneText}</p>
             <p className="done__who">

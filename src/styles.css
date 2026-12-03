@@ -317,7 +317,28 @@ html.menu-open .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background
 .done__title{font:500 clamp(38px,6vw,58px)/1 var(--display);text-transform:uppercase;margin:20px 0 6px}
 .done__who{font:500 18px/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;margin-top:22px}
 .done__mock{font-size:12px;color:var(--muted);margin-top:18px}
-.done__star{width:64px;height:64px;margin:auto;background:var(--red);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:spin 8s linear infinite}
+/* Spunta di conferma: l'anello rosso si disegna, si riempie, la spunta si traccia e parte una
+   scintilla da brindisi. Le animazioni vanno solo "da": senza movimento resta lo stato finale. */
+.done__mark{position:relative;width:96px;height:96px;margin:auto}
+.done__mark svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.done__ring{fill:none;stroke:var(--red-2);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:0;
+  transform:rotate(-90deg);transform-origin:center;animation:ring .6s .25s var(--ease-enter) both}
+.done__disc{fill:var(--red);transform-origin:center;animation:disc .45s .75s cubic-bezier(.34,1.56,.64,1) both}
+.done__tick{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;
+  animation:tick .4s 1.05s var(--ease-enter) both}
+.done__mark::before{content:"";position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 0 rgba(215,24,42,.55);opacity:0;animation:halo 1.1s 1s ease-out}
+.done__sparks{position:absolute;inset:0}
+.done__sparks i{position:absolute;left:50%;top:50%;width:3px;height:16px;margin:-8px 0 0 -1.5px;border-radius:2px;
+  background:var(--cream);opacity:0;animation:spark .9s 1.1s ease-out}
+.done__sparks i:nth-child(odd){background:var(--red-2);height:11px}
+@keyframes ring{from{stroke-dashoffset:1}}
+@keyframes disc{from{transform:scale(0)}}
+@keyframes tick{from{stroke-dashoffset:1}}
+@keyframes halo{from{opacity:1;box-shadow:0 0 0 0 rgba(215,24,42,.55)}to{opacity:0;box-shadow:0 0 0 22px rgba(215,24,42,0)}}
+@keyframes spark{
+  0%{opacity:0;transform:rotate(var(--a)) translateY(-46px) scaleY(.4)}
+  20%{opacity:1;transform:rotate(var(--a)) translateY(-56px) scaleY(1)}
+  100%{opacity:0;transform:rotate(var(--a)) translateY(-80px) scaleY(.2)}}
 
 /* ---------- footer ---------- */
 .footer{border-top:1px solid var(--line);padding:56px 0 calc(100px + var(--safe-b))}
