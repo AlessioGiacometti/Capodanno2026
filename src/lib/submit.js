@@ -25,7 +25,12 @@ export async function submitRegistration(data) {
     body: JSON.stringify(payload),
     redirect: 'follow',
   })
-  const json = await res.json().catch(() => ({}))
-  if (!res.ok || json.ok === false) throw new Error(json.error || 'Invio non riuscito')
+  // Successo solo se lo script risponde esplicitamente {"ok":true}:
+  // una pagina di login o di errore di Google non deve sembrare una conferma.
+  const json = await res.json().catch(() => null)
+  if (!res.ok || !json || json.ok !== true) {
+    console.error('[Sheets] risposta inattesa', res.status, json)
+    throw new Error(json?.error || 'Invio non riuscito')
+  }
   return json
 }
