@@ -4,6 +4,7 @@ import { Evento, Viaggio, Programma, Quota, Footer } from './components/Sections
 import RoomChapters from './components/RoomChapters.jsx'
 import RegistrationForm from './components/RegistrationForm.jsx'
 import MobileBar from './components/MobileBar.jsx'
+import VideoSection from './components/VideoSection.jsx'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <main id="top">
         <Hero />
         <Evento />
+        <VideoSection />
         <Viaggio />
         <RoomChapters />
         <Programma />

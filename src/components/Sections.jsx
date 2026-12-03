@@ -10,6 +10,9 @@ export function Evento() {
         <div>
           <p className="eyebrow">{EVENTO.eyebrow}</p>
           <h2 id="evento-t" className="title title--md"><Lines lines={EVENTO.title} /></h2>
+          <figure className="evento__photo">
+            <img src={EVENTO.photo.src} srcSet={EVENTO.photo.srcSet} sizes="(max-width: 900px) 100vw, 40vw" alt={EVENTO.photo.alt} loading="lazy" decoding="async" width="1200" height="1800" />
+          </figure>
         </div>
         <div className="prose">
           <p className="big">{EVENTO.big}</p>

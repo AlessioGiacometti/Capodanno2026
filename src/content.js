@@ -3,7 +3,8 @@
 //  Contenuti presi esclusivamente dalla scheda evento ufficiale.
 // =====================================================================
 
-const img = (p) => ({ src: `img/${p}.jpg`, srcSet: `img/${p}-800.jpg 800w, img/${p}.jpg 1800w` })
+// w = larghezza reale del file grande (serve al browser per scegliere la versione giusta)
+const img = (p, w = 1800) => ({ src: `img/${p}.jpg`, srcSet: `img/${p}-800.jpg 800w, img/${p}.jpg ${w}w` })
 
 export const EVENT = {
   // Mezzanotte del 1 gennaio 2027, ora italiana
@@ -16,6 +17,7 @@ export const EVENT = {
 
 export const NAV = [
   { href: '#evento', label: "L'evento" },
+  { href: '#video', label: 'Video' },
   { href: '#viaggio', label: 'Viaggio' },
   { href: '#hotel', label: 'Hotel' },
   { href: '#programma', label: 'Programma' },
@@ -37,10 +39,10 @@ export const HERO = {
     { k: 'Lizzano', v: 'in Belvedere' },
     { k: '350 €', v: 'a persona' },
   ],
-  // SLOT VIDEO: metti l'aftermovie in public/video/hero.mp4 (e hero-mobile.mp4, verticale, leggero)
+  // Clip muta in loop dal video ufficiale (orizzontale per desktop, verticale per telefono)
   video: 'video/hero.mp4',
   videoMobile: 'video/hero-mobile.mp4',
-  poster: img('viaggio/bus'),
+  poster: img('hero/copertina', 1280),
 }
 
 export const EVENTO = {
@@ -51,11 +53,21 @@ export const EVENTO = {
     "Dal 31 dicembre al 2 gennaio, Day Off e Random Chic ti portano a Lizzano in Belvedere per un'esperienza che unisce l'atmosfera della montagna a un programma ricco di attività, momenti di condivisione e serate indimenticabili, tutto questo per inaugurare il nuovo anno nel migliore dei modi.",
     "Il modo migliore per iniziare il nuovo anno? È vivere qualcosa che non hai mai provato prima!",
   ],
+  photo: { ...img('evento/gatto-neve', 1200), alt: 'Discesa dal gatto delle nevi davanti a Le Rocce, Corno alle Scale' },
   pillars: [
     { t: '3 giorni in montagna', d: 'Dal 31 dicembre al 2 gennaio a Lizzano in Belvedere.' },
     { t: 'Après-ski e DJ set', d: 'Le Rocce Club, La Tana del Lupo e il Palaghiaccio di Fanano con DJ set a bordo pista.' },
     { t: 'Hotel e trasporti', d: 'Camere hotel e trasporti privati da Casalecchio di Reno, inclusi nella quota.' },
   ],
+}
+
+export const VIDEO = {
+  eyebrow: 'Il video',
+  title: ['Capodanno', 'DAY OFF × Random Chic'],
+  src: 'video/aftermovie.mp4',
+  srcMobile: 'video/aftermovie-720.mp4',
+  poster: 'img/video/poster.jpg',
+  play: 'Guarda il video',
 }
 
 export const VIAGGIO = {

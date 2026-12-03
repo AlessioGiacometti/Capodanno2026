@@ -29,6 +29,8 @@ export default function Hero() {
   // Video leggero su mobile, pieno su desktop; se il file non c'è resta la foto
   const mobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 800px)').matches
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // Risparmio dati attivo sul telefono: niente video, resta la foto di copertina
+  const saveData = typeof navigator !== 'undefined' && navigator.connection?.saveData
 
   return (
     <section className={`hero${entered ? ' is-in' : ''}`} aria-labelledby="hero-title">
@@ -40,7 +42,7 @@ export default function Hero() {
         alt=""
         fetchPriority="high"
       />
-      {hasVideo && !reduce && (
+      {hasVideo && !reduce && !saveData && (
         <video
           ref={videoRef}
           className="hero__media hero__video"
