@@ -1,4 +1,4 @@
-import { EVENT, EVENTO, VIAGGIO, PROGRAMMA, FAQ, FOOTER } from '../content.js'
+import { EVENT, EVENTO, VIAGGIO, PROGRAMMA, QUOTA, FOOTER } from '../content.js'
 import Lockup from './Logo.jsx'
 
 const Lines = ({ lines }) => lines.map((l, i) => <span key={i} className="line">{l}</span>)
@@ -9,11 +9,11 @@ export function Evento() {
       <div className="wrap split">
         <div>
           <p className="eyebrow">{EVENTO.eyebrow}</p>
-          <h2 id="evento-t" className="title"><Lines lines={EVENTO.title} /></h2>
+          <h2 id="evento-t" className="title title--md"><Lines lines={EVENTO.title} /></h2>
         </div>
         <div className="prose">
           <p className="big">{EVENTO.big}</p>
-          <p>{EVENTO.body}</p>
+          {EVENTO.body.map((p) => <p key={p}>{p}</p>)}
         </div>
       </div>
       <div className="wrap pillars">
@@ -36,11 +36,11 @@ export function Viaggio() {
       <div className="section__shade" />
       <div className="wrap">
         <p className="eyebrow">{VIAGGIO.eyebrow}</p>
-        <h2 id="viaggio-t" className="title"><Lines lines={VIAGGIO.title} /></h2>
+        <h2 id="viaggio-t" className="title title--md"><Lines lines={VIAGGIO.title} /></h2>
         <p className="lead lead--light">{VIAGGIO.lead}</p>
         <dl className="specs">
           {VIAGGIO.specs.map((s) => (
-            <div key={s.k}><dt>{s.k}</dt><dd data-assumed>{s.v}</dd></div>
+            <div key={s.k}><dt>{s.k}</dt><dd>{s.v}</dd></div>
           ))}
         </dl>
       </div>
@@ -50,43 +50,48 @@ export function Viaggio() {
 
 export function Programma() {
   return (
-    <section className="section section--cream" id="programma" aria-labelledby="prog-t">
+    <section className="section section--cream section--long" id="programma" aria-labelledby="prog-t">
       <div className="wrap">
         <p className="eyebrow">{PROGRAMMA.eyebrow}</p>
-        <h2 id="prog-t" className="title">{PROGRAMMA.title}</h2>
-        <ol className="timeline">
-          {PROGRAMMA.steps.map((s) => (
-            <li key={s.t} className={s.key ? 'is-key' : undefined}>
-              <time>{s.time}</time>
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </li>
+        <h2 id="prog-t" className="title title--md">{PROGRAMMA.title}</h2>
+        <div className="days">
+          {PROGRAMMA.days.map((d, i) => (
+            <article key={d.date} className={`day${d.key ? ' is-key' : ''}`} aria-labelledby={`day-${i}`}>
+              <header className="day__head">
+                <span className="day__n">Giorno {i + 1}</span>
+                <time className="day__date">{d.date}</time>
+                <h3 id={`day-${i}`} className="day__t">{d.t}</h3>
+              </header>
+              <ul className="day__list">
+                {d.items.map((it) => <li key={it}>{it}</li>)}
+              </ul>
+            </article>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   )
 }
 
-export function Faq() {
+export function Quota() {
   return (
-    <section className="section" id="info" aria-labelledby="faq-t">
+    <section className="section" id="quota" aria-labelledby="quota-t">
       <div className="wrap split">
         <div>
-          <p className="eyebrow">{FAQ.eyebrow}</p>
-          <h2 id="faq-t" className="title"><Lines lines={FAQ.title} /></h2>
-          <p className="lead">
-            Non trovi la risposta? Scrivici su Instagram{' '}
-            <a className="link" href={EVENT.instagram} target="_blank" rel="noopener">{EVENT.instagramHandle}</a>.
-          </p>
+          <p className="eyebrow">{QUOTA.eyebrow}</p>
+          <h2 id="quota-t" className="price">
+            <span className="price__n">{QUOTA.price}</span>
+            <span className="price__per">{QUOTA.per}</span>
+          </h2>
+          <a href="#registrati" className="btn price__cta">Prenota il tuo posto</a>
         </div>
-        <div className="faq">
-          {FAQ.items.map((f, i) => (
-            <details key={f.q} open={i === 0}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+        <div className="quota">
+          <p className="quota__in">{QUOTA.includes}</p>
+          <div className="quota__out">
+            <h3>{QUOTA.excludesTitle}</h3>
+            <ul>{QUOTA.excludes.map((e) => <li key={e}>{e}</li>)}</ul>
+          </div>
+          <p className="quota__note">{QUOTA.note}</p>
         </div>
       </div>
     </section>

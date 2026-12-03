@@ -17,7 +17,7 @@ export default function MobileBar() {
 
   return (
     <div className={`mbar${show ? ' is-on' : ''}`} aria-hidden={!show}>
-      <div className="mbar__txt"><b>DAYOFF × Random Chic</b><span>Capodanno 2027 · Bus · Hotel</span></div>
+      <div className="mbar__txt"><b>DAYOFF × Random Chic</b><span>31.12 – 02.01 · Lizzano in Belvedere</span></div>
       <a href="#registrati" className="btn btn--sm" tabIndex={show ? 0 : -1}>Registrati</a>
     </div>
   )
