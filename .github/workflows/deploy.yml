@@ -26,10 +26,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # L'URL dello script Google è nel file .env
       - run: npm run build
-        env:
-          # URL dello script Google: Settings → Secrets and variables → Actions → Variables
-          VITE_SHEETS_URL: ${{ vars.VITE_SHEETS_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
