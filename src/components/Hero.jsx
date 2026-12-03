@@ -29,8 +29,42 @@ export default function Hero() {
   // Video leggero su mobile, pieno su desktop; se il file non c'è resta la foto
   const mobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 800px)').matches
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  // Risparmio dati attivo sul telefono: niente video, resta la foto di copertina
-  const saveData = typeof navigator !== 'undefined' && navigator.connection?.saveData
+
+  // Autoplay affidabile su telefono:
+  // - React non scrive l'attributo `muted` nell'HTML, e iOS/Android avviano da soli solo i video
+  //   muti "per attributo": lo impostiamo a mano prima di chiamare play().
+  // - Se il telefono blocca comunque l'avvio (es. iPhone in Risparmio energetico), il video parte
+  //   al primo tocco o scroll sulla pagina.
+  // - Fuori schermo si mette in pausa, per non consumare batteria.
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = true
+    v.defaultMuted = true
+    v.setAttribute('muted', '')
+    v.setAttribute('playsinline', '')
+    v.setAttribute('webkit-playsinline', '')
+
+    let visible = true
+    const tryPlay = () => { if (visible && v.paused) v.play().catch(() => {}) }
+    const onGesture = () => { tryPlay(); if (!v.paused) removeGesture() }
+    const events = ['touchstart', 'pointerdown', 'scroll', 'keydown']
+    const removeGesture = () => events.forEach((e) => window.removeEventListener(e, onGesture))
+    events.forEach((e) => window.addEventListener(e, onGesture, { passive: true }))
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting
+      if (visible) tryPlay()
+      else v.pause()
+    })
+    io.observe(v)
+    const onVis = () => (document.hidden ? v.pause() : tryPlay())
+    document.addEventListener('visibilitychange', onVis)
+
+    v.load()
+    tryPlay()
+    return () => { removeGesture(); io.disconnect(); document.removeEventListener('visibilitychange', onVis) }
+  }, [hasVideo])
 
   return (
     <section className={`hero${entered ? ' is-in' : ''}`} aria-labelledby="hero-title">
@@ -42,16 +76,19 @@ export default function Hero() {
         alt=""
         fetchPriority="high"
       />
-      {hasVideo && !reduce && !saveData && (
+      {hasVideo && !reduce && (
         <video
           ref={videoRef}
           className="hero__media hero__video"
-          autoPlay muted loop playsInline preload="metadata"
+          src={mobile ? HERO.videoMobile : HERO.video}
+          autoPlay muted loop playsInline preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
+          aria-hidden="true"
+          tabIndex={-1}
           onError={() => setHasVideo(false)}
-          onCanPlay={(e) => e.currentTarget.classList.add('is-ready')}
-        >
-          <source src={mobile ? HERO.videoMobile : HERO.video} type="video/mp4" onError={() => setHasVideo(false)} />
-        </video>
+          onPlaying={(e) => e.currentTarget.classList.add('is-ready')}
+        />
       )}
       <div className="hero__shade" />
       <div className="hero__glow" aria-hidden="true" />
