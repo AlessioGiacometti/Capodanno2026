@@ -1,0 +1,7 @@
+node_modules
+dist
+.env.local
+.claude/
+# originali pesanti delle foto (i loghi servono a scripts/process-logos.mjs)
+_originali/*
+!_originali/loghi/
