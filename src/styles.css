@@ -63,23 +63,23 @@ button{touch-action:manipulation}
 .star::after{content:"";position:absolute;inset:0;background:inherit;clip-path:inherit;transform:rotate(45deg) scale(.55);opacity:.7}
 
 /* ---------- loghi DAYOFF × Random ---------- */
-:root{--random-yellow:#ffe11a;--random-green:#4f7a2f}
+
 .lockup{display:inline-flex;align-items:center;gap:.35em;line-height:1}
 .lockup picture{display:contents}
 .lockup img{height:auto;width:auto}
-.lockup__x{font:400 1em/1 var(--display);color:var(--random-yellow)}
+.lockup__x{font:400 1em/1 var(--display);color:var(--red-2)}
 .lockup--nav{font-size:18px}
 .lockup--nav .lockup__dayoff{height:46px}
-.lockup--nav .lockup__random{height:30px}
+.lockup--nav .lockup__random{height:26px}
 .lockup--hero{font-size:clamp(26px,6vw,40px);gap:.4em;margin-bottom:18px;margin-left:-10px}
 .lockup--hero .lockup__dayoff{height:clamp(96px,26vw,150px);filter:drop-shadow(0 0 30px rgba(215,24,42,.45))}
-.lockup--hero .lockup__random{height:clamp(56px,15vw,86px);filter:drop-shadow(0 6px 20px rgba(0,0,0,.5))}
+.lockup--hero .lockup__random{height:clamp(42px,11.5vw,66px);filter:drop-shadow(0 6px 20px rgba(0,0,0,.5))}
 .lockup--footer{font-size:22px;margin:0 0 20px -6px}
 .lockup--footer .lockup__dayoff{height:72px}
-.lockup--footer .lockup__random{height:44px}
+.lockup--footer .lockup__random{height:36px}
 @media (min-width:900px){
   .lockup--nav .lockup__dayoff{height:56px}
-  .lockup--nav .lockup__random{height:36px}
+  .lockup--nav .lockup__random{height:30px}
   .nav__logo:hover .lockup__random{transform:rotate(-4deg) scale(1.05)}
   .lockup__random{transition:transform .3s var(--ease)}
 }

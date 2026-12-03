@@ -12,7 +12,7 @@ export function RandomLogo({ className = '' }) {
   return (
     <picture>
       <source srcSet="img/brand/random.webp" type="image/webp" />
-      <img className={className} src="img/brand/random.png" alt="Random Chic" width="280" height="157" decoding="async" />
+      <img className={className} src="img/brand/random.png" alt="Random Chic" width="581" height="240" decoding="async" />
     </picture>
   )
 }
