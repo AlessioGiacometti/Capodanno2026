@@ -14,8 +14,8 @@ function normalizeIg(v) {
     .toLowerCase()
   return s ? '@' + s : ''
 }
-const igOk = (v) => !v.trim() || /^@[a-z0-9._]{1,30}$/.test(normalizeIg(v))
-const IG_ERR = 'Profilo non valido'
+// Instagram obbligatorio per tutti: vuoto → "mancante", formato sbagliato → "non valido"
+const igErr = (v) => (!v.trim() ? 'Inserisci il profilo Instagram' : /^@[a-z0-9._]{1,30}$/.test(normalizeIg(v)) ? null : 'Profilo non valido')
 
 function validate(f) {
   const e = {}
@@ -24,11 +24,11 @@ function validate(f) {
   const tel = f.cellulare.replace(/[\s.-]/g, '')
   if (!/^\+?\d{8,15}$/.test(tel)) e.cellulare = 'Numero non valido'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Email non valida'
-  if (!igOk(f.instagram)) e.instagram = IG_ERR
+  if (igErr(f.instagram)) e.instagram = igErr(f.instagram)
   f.ospiti.forEach((g, i) => {
     if (!g.nome.trim()) e[`ospiti.${i}.nome`] = 'Nome mancante'
     if (!g.cognome.trim()) e[`ospiti.${i}.cognome`] = 'Cognome mancante'
-    if (!igOk(g.instagram)) e[`ospiti.${i}.instagram`] = IG_ERR
+    if (igErr(g.instagram)) e[`ospiti.${i}.instagram`] = igErr(g.instagram)
   })
   if (!f.privacy) e.privacy = 'Serve il consenso per registrarti'
   return e
@@ -152,7 +152,7 @@ export default function RegistrationForm() {
                 <Field label="Cellulare *" name="cellulare" type="tel" inputMode="tel" autoComplete="tel" placeholder="+39 333 123 4567" value={f.cellulare} onChange={set('cellulare')} error={errors.cellulare} />
                 <Field label="Email *" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={f.email} onChange={set('email')} error={errors.email} />
               </div>
-              <Field label="Instagram (facoltativo)" name="instagram" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="@tuoprofilo" value={f.instagram} onChange={set('instagram')} error={errors.instagram} />
+              <Field label="Instagram *" name="instagram" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="@tuoprofilo" value={f.instagram} onChange={set('instagram')} error={errors.instagram} />
 
               <div className="field field--qty">
                 <span id="qty-l">Quanti siete, tu compreso? *</span>

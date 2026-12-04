@@ -158,7 +158,7 @@ export const QUOTA = {
 export const REGISTRATI = {
   eyebrow: 'Registrazione',
   title: ['Prenota il', 'tuo posto'],
-  lead: 'Lascia i tuoi contatti e indica quanti siete. Per ogni accompagnatore ci bastano nome, cognome e, se vuole, il profilo Instagram.',
+  lead: 'Lascia i tuoi contatti e indica quanti siete. Per ogni accompagnatore ci bastano nome, cognome e profilo Instagram.',
   privacy: "Acconsento al trattamento dei dati per la gestione dell'evento.",
   doneTitle: 'Sei dentro.',
   doneText: 'Registrazione ricevuta.',
