@@ -110,7 +110,9 @@ export function Footer() {
           <p className="footer__big"><Lines lines={FOOTER.claim} /></p>
         </div>
         <div className="footer__cols">
-          <a className="link" href={EVENT.instagram} target="_blank" rel="noopener">Instagram · {EVENT.instagramHandle}</a>
+          {EVENT.instagramAccounts.map((a) => (
+            <a key={a.handle} className="link" href={a.url} target="_blank" rel="noopener">Instagram · {a.handle}</a>
+          ))}
           <a className="link" href={`mailto:${EVENT.email}`}>{EVENT.email}</a>
           <span>© 2026 DAY OFF × Random Chic</span>
         </div>

@@ -11,6 +11,11 @@ export const EVENT = {
   midnight: '2027-01-01T00:00:00+01:00',
   instagram: 'https://www.instagram.com/dayoff.event',
   instagramHandle: '@dayoff.event',
+  // Profili Instagram mostrati nel footer, uno sotto l'altro
+  instagramAccounts: [
+    { handle: '@dayoff.event', url: 'https://www.instagram.com/dayoff.event' },
+    { handle: '@randomchic.events', url: 'https://www.instagram.com/randomchic.events' },
+  ],
   email: 'info.dayoffevent@gmail.com',
   maxPartecipanti: 10,
 }
@@ -85,11 +90,10 @@ export const VIAGGIO = {
 export const HOTEL = {
   eyebrow: "L'hotel",
   title: 'Le camere',
-  lead: 'Si dorme in camere hotel, da tre a sei posti: 57 letti in tutto.',
+  lead: 'Si dorme in camere hotel: 100 posti in tutto.',
   rooms: [
     { ...img('camere/camera-4'), alt: 'Camera con letto matrimoniale e soffitto in travi di legno', t: 'Camere hotel', d: 'Check-in nelle strutture il 31 dicembre, check-out il 2 gennaio dopo la colazione.' },
-    { ...img('camere/camera-3'), alt: 'Camera mansardata con più letti in legno', t: 'Da 3 a 6 posti', d: '1 tripla, 4 quadruple, 4 quintuple e 3 sestuple.' },
-    { ...img('camere/camera-2'), alt: 'Camera con letto matrimoniale e letto singolo', t: '57 letti', d: 'I posti disponibili sono 57 in totale.' },
+    { ...img('camere/camera-2'), alt: 'Camera con letto matrimoniale e letto singolo', t: '100 posti', d: 'I posti disponibili sono 100 in totale.' },
     { ...img('camere/camera-1'), alt: 'Camera con testiera in legno', t: 'Colazione a buffet', d: 'Prima colazione a buffet il 1° e il 2 gennaio.' },
   ],
 }
@@ -154,7 +158,7 @@ export const QUOTA = {
 export const REGISTRATI = {
   eyebrow: 'Registrazione',
   title: ['Prenota il', 'tuo posto'],
-  lead: 'Lascia i tuoi contatti e indica quanti siete. Per ogni accompagnatore ci basta nome e cognome.',
+  lead: 'Lascia i tuoi contatti e indica quanti siete. Per ogni accompagnatore ci bastano nome, cognome e, se vuole, il profilo Instagram.',
   privacy: "Acconsento al trattamento dei dati per la gestione dell'evento.",
   doneTitle: 'Sei dentro.',
   doneText: 'Registrazione ricevuta.',

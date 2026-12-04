@@ -22,22 +22,23 @@ function doPost(e) {
     const clean = (s, n) => String(s || '').trim().slice(0, n || 80)
     const nome = clean(d.nome), cognome = clean(d.cognome)
     const cell = clean(d.cellulare, 20), email = clean(d.email, 120).toLowerCase()
+    const ig = clean(d.instagram, 40)
     const n = Math.min(MAX_PEOPLE, Math.max(1, parseInt(d.partecipanti, 10) || 1))
     const ospiti = (Array.isArray(d.ospiti) ? d.ospiti : []).slice(0, n - 1)
-      .map(o => ({ nome: clean(o.nome), cognome: clean(o.cognome) }))
+      .map(o => ({ nome: clean(o.nome), cognome: clean(o.cognome), ig: clean(o.instagram, 40) }))
     if (!nome || !cognome || !cell || !/@/.test(email)) return json({ ok: false, error: 'Dati mancanti' })
 
     const ss = SpreadsheetApp.getActiveSpreadsheet()
     const id = 'DO-' + Utilities.getUuid().slice(0, 8).toUpperCase()
     const now = new Date()
 
-    const reg = sheet(ss, SHEET_REG, ['Data', 'ID', 'Nome', 'Cognome', 'Cellulare', 'Email', 'N. persone', 'Accompagnatori', 'Stato'])
+    const reg = sheet(ss, SHEET_REG, ['Data', 'ID', 'Nome', 'Cognome', 'Cellulare', 'Email', 'N. persone', 'Accompagnatori', 'Stato', 'Instagram'])
     reg.appendRow([now, id, nome, cognome, "'" + cell, email, n,
-      ospiti.map(o => o.nome + ' ' + o.cognome).join(', '), 'Da confermare'])
+      ospiti.map(o => o.nome + ' ' + o.cognome + (o.ig ? ' (' + o.ig + ')' : '')).join(', '), 'Da confermare', ig])
 
-    const people = sheet(ss, SHEET_PEOPLE, ['Data', 'ID gruppo', 'Ruolo', 'Nome', 'Cognome', 'Cellulare referente', 'Email referente'])
-    const rows = [[now, id, 'Referente', nome, cognome, "'" + cell, email]]
-      .concat(ospiti.map(o => [now, id, 'Accompagnatore', o.nome, o.cognome, "'" + cell, email]))
+    const people = sheet(ss, SHEET_PEOPLE, ['Data', 'ID gruppo', 'Ruolo', 'Nome', 'Cognome', 'Cellulare referente', 'Email referente', 'Instagram'])
+    const rows = [[now, id, 'Referente', nome, cognome, "'" + cell, email, ig]]
+      .concat(ospiti.map(o => [now, id, 'Accompagnatore', o.nome, o.cognome, "'" + cell, email, o.ig]))
     people.getRange(people.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows)
 
     return json({ ok: true, id: id })
@@ -58,9 +59,14 @@ function sheet(ss, name, header) {
   if (!sh) {
     sh = ss.insertSheet(name)
     sh.appendRow(header)
-    sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#0b0b0b').setFontColor('#ffffff')
     sh.setFrozenRows(1)
+  } else if (sh.getLastColumn() < header.length) {
+    // foglio creato con una versione precedente: aggiunge in fondo le colonne nuove (es. Instagram)
+    sh.getRange(1, 1, 1, header.length).setValues([header])
+  } else {
+    return sh
   }
+  sh.getRange(1, 1, 1, header.length).setFontWeight('bold').setBackground('#0b0b0b').setFontColor('#ffffff')
   return sh
 }
 

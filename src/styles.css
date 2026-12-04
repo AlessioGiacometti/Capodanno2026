@@ -302,10 +302,12 @@ html.menu-open .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background
 .guest__n::before{content:"Persona "}
 .guest .field>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .guest .field input::placeholder{color:#5d5955}
+.guest__ig{grid-column:1/-1}
 @media (min-width:640px){
   .guest{grid-template-columns:44px 1fr 1fr;align-items:start}
   .guest__n{grid-column:auto;height:54px;display:grid;place-items:center;margin:0;font-size:18px;letter-spacing:0}
   .guest__n::before{content:none}
+  .guest__ig{grid-column:2/-1}
 }
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--muted);margin:8px 0 22px;cursor:pointer;min-height:44px;padding-top:4px}

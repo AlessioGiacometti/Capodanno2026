@@ -3,7 +3,19 @@ import { EVENT, REGISTRATI } from '../content.js'
 import { submitRegistration, isMockup } from '../lib/submit.js'
 
 const MAX = EVENT.maxPartecipanti
-const emptyGuest = () => ({ nome: '', cognome: '' })
+const emptyGuest = () => ({ nome: '', cognome: '', instagram: '' })
+
+// Accetta "@nome", "nome" o il link del profilo; restituisce "@nome" (vuoto se non compilato)
+function normalizeIg(v) {
+  const s = String(v || '').trim()
+    .replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '')
+    .replace(/[/?#].*$/, '')
+    .replace(/^@+/, '')
+    .toLowerCase()
+  return s ? '@' + s : ''
+}
+const igOk = (v) => !v.trim() || /^@[a-z0-9._]{1,30}$/.test(normalizeIg(v))
+const IG_ERR = 'Profilo non valido'
 
 function validate(f) {
   const e = {}
@@ -12,17 +24,19 @@ function validate(f) {
   const tel = f.cellulare.replace(/[\s.-]/g, '')
   if (!/^\+?\d{8,15}$/.test(tel)) e.cellulare = 'Numero non valido'
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Email non valida'
+  if (!igOk(f.instagram)) e.instagram = IG_ERR
   f.ospiti.forEach((g, i) => {
     if (!g.nome.trim()) e[`ospiti.${i}.nome`] = 'Nome mancante'
     if (!g.cognome.trim()) e[`ospiti.${i}.cognome`] = 'Cognome mancante'
+    if (!igOk(g.instagram)) e[`ospiti.${i}.instagram`] = IG_ERR
   })
   if (!f.privacy) e.privacy = 'Serve il consenso per registrarti'
   return e
 }
 
-function Field({ label, name, error, ...props }) {
+function Field({ label, name, error, className = "", ...props }) {
   return (
-    <label className={`field${error ? ' is-error' : ''}`}>
+    <label className={`field${className ? ' ' + className : ''}${error ? ' is-error' : ''}`}>
       <span>{label}</span>
       <input name={name} aria-invalid={!!error} aria-describedby={error ? `${name}-err` : undefined} {...props} />
       {error && <small id={`${name}-err`} className="field__err">{error}</small>}
@@ -31,7 +45,7 @@ function Field({ label, name, error, ...props }) {
 }
 
 export default function RegistrationForm() {
-  const [f, setF] = useState({ nome: '', cognome: '', cellulare: '', email: '', partecipanti: 1, ospiti: [], privacy: false, sito: '' })
+  const [f, setF] = useState({ nome: '', cognome: '', cellulare: '', email: '', instagram: '', partecipanti: 1, ospiti: [], privacy: false, sito: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | done | error
   const [msg, setMsg] = useState('')
@@ -82,8 +96,9 @@ export default function RegistrationForm() {
         cognome: f.cognome.trim(),
         cellulare: f.cellulare.trim(),
         email: f.email.trim().toLowerCase(),
+        instagram: normalizeIg(f.instagram),
         partecipanti: f.partecipanti,
-        ospiti: f.ospiti.map((g) => ({ nome: g.nome.trim(), cognome: g.cognome.trim() })),
+        ospiti: f.ospiti.map((g) => ({ nome: g.nome.trim(), cognome: g.cognome.trim(), instagram: normalizeIg(g.instagram) })),
       })
       setStatus('done')
       requestAnimationFrame(() => document.getElementById('registrati')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
@@ -137,6 +152,7 @@ export default function RegistrationForm() {
                 <Field label="Cellulare *" name="cellulare" type="tel" inputMode="tel" autoComplete="tel" placeholder="+39 333 123 4567" value={f.cellulare} onChange={set('cellulare')} error={errors.cellulare} />
                 <Field label="Email *" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={f.email} onChange={set('email')} error={errors.email} />
               </div>
+              <Field label="Instagram (facoltativo)" name="instagram" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="@tuoprofilo" value={f.instagram} onChange={set('instagram')} error={errors.instagram} />
 
               <div className="field field--qty">
                 <span id="qty-l">Quanti siete, tu compreso? *</span>
@@ -159,6 +175,7 @@ export default function RegistrationForm() {
                     <span className="guest__n">{i + 2}</span>
                     <Field label={`Nome persona ${i + 2}`} placeholder="Nome" name={`ospiti.${i}.nome`} autoComplete="off" autoCapitalize="words" value={g.nome} onChange={setGuest(i, 'nome')} error={errors[`ospiti.${i}.nome`]} />
                     <Field label={`Cognome persona ${i + 2}`} placeholder="Cognome" name={`ospiti.${i}.cognome`} autoComplete="off" autoCapitalize="words" value={g.cognome} onChange={setGuest(i, 'cognome')} error={errors[`ospiti.${i}.cognome`]} />
+                    <Field label={`Instagram persona ${i + 2}`} placeholder="@instagram" name={`ospiti.${i}.instagram`} className="guest__ig" autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false} value={g.instagram} onChange={setGuest(i, 'instagram')} error={errors[`ospiti.${i}.instagram`]} />
                   </div>
                 ))}
               </fieldset>
