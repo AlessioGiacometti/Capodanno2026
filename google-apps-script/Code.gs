@@ -32,9 +32,10 @@ function doPost(e) {
     const id = 'DO-' + Utilities.getUuid().slice(0, 8).toUpperCase()
     const now = new Date()
 
-    const reg = sheet(ss, SHEET_REG, ['Data', 'ID', 'Nome', 'Cognome', 'Cellulare', 'Email', 'N. persone', 'Accompagnatori', 'Stato', 'Instagram'])
+    const reg = sheet(ss, SHEET_REG, ['Data', 'ID', 'Nome', 'Cognome', 'Cellulare', 'Email', 'N. persone', 'Accompagnatori', 'Stato', 'Instagram referente', 'Instagram accompagnatori'])
     reg.appendRow([now, id, nome, cognome, "'" + cell, email, n,
-      ospiti.map(o => o.nome + ' ' + o.cognome + (o.ig ? ' (' + o.ig + ')' : '')).join(', '), 'Da confermare', ig])
+      ospiti.map(o => o.nome + ' ' + o.cognome).join(', '), 'Da confermare', ig,
+      ospiti.map(o => o.nome + ' ' + o.cognome + ': ' + (o.ig || '—')).join('\n')])
 
     const people = sheet(ss, SHEET_PEOPLE, ['Data', 'ID gruppo', 'Ruolo', 'Nome', 'Cognome', 'Cellulare referente', 'Email referente', 'Instagram'])
     const rows = [[now, id, 'Referente', nome, cognome, "'" + cell, email, ig]]
